@@ -1,0 +1,612 @@
+ipv6: false
+
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://doh.pub/dns-query
+    - 223.5.5.5
+    - 119.29.29.29
+  direct-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://doh.pub/dns-query
+    - 223.5.5.5
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://dns.alidns.com/dns-query
+    - https://1.1.1.1/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+  fake-ip-filter:
+    # --- 1. 基础项：（局域网、微信、苹果推送、主机游戏） ---
+    - "*.lan"
+    - "*.local"
+    - "*.msftconnecttest.com"
+    - "*.msftncsi.com"
+    - localhost.ptlogin2.qq.com
+    - +.srv.nintendo.net
+    - +.stun.playstation.net
+    - +.xboxlive.com
+    - +.battlenet.com.cn
+    - +.wechat.com
+    - +.weixin.qq.com
+    - +.push.apple.com
+
+    # --- 2. 补充局域网与系统校时（NTP） ---
+    - "*.localdomain"
+    - "*.home.arpa"
+    - "router.asus.com"
+    - "*.direct.quickconnect.to"
+    - "*.quickconnect.cn"
+    - "time.*.com"
+    - "time.*.gov"
+    - "time.*.edu.cn"
+    - "time.*.apple.com"
+    - "time-ios.apple.com"
+    - "ntp.*.com"
+    - "+.pool.ntp.org"
+    - "captive.apple.com"
+    - "connect.rom.miui.com"
+
+    # --- 3. 国内银行、支付与政务 ---
+    - "+.gov.cn"
+    - "+.alipay.com"
+    - "+.alipayobjects.com"
+    - "+.icbc.com.cn"
+    - "+.ccb.com"
+    - "+.abchina.com"
+    - "+.abchina.com.cn"
+    - "+.boc.cn"
+    - "+.bankcomm.com"
+    - "+.cmbchina.com"
+    - "+.cmbc.com.cn"
+    - "+.spdb.com.cn"
+    - "+.cib.com.cn"
+    - "+.psbc.com"
+    - "+.cebbank.com"
+    - "+.pingan.com"
+    - "+.95516.com"
+
+    # --- 4. 办公协作与网盘 ---
+    - "+.dingtalk.com"
+    - "+.feishu.cn"
+    - "+.larkoffice.com"
+    - "+.wecom.work"
+    - "+.work.weixin.qq.com"
+    - "+.tencentmeeting.com"
+    - "+.meeting.tencent.com"
+    - "+.wps.cn"
+    - "+.wps.com"
+    - "+.aliyundrive.com"
+    - "+.alipan.com"
+
+    # --- 5. 国内音视频、音乐与 STUN 语音通话 ---
+    - "+.music.163.com"
+    - "+.126.net"
+    - "+.y.qq.com"
+    - "+.kuwo.cn"
+    - "+.kugou.com"
+    - "+.bilibili.com"
+    - "+.bilivideo.com"
+    - "*.mcdn.bilivideo.cn"
+    - "+.iqiyi.com"
+    - "+.youku.com"
+    - "+.douyin.com"
+    - "+.stun.*.*"
+    - "+.stun.*.*.*"
+    - "stun.l.google.com"
+
+# ========================================================================================
+
+proxies:
+  # 国外AI 策略组的假节点
+  - name: "- 🔔 推荐使用 : 美国/加拿大/新加坡/日本  -"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+
+
+  # 广告拦截 策略组的假节点
+  - name: "-- ⬆️ 拦截广告（80%） 请选择 : REJECT --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+
+  - name: "-- REJECT测速超时 ，代表广告无法联通 --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+
+  - name: "-- ⬆️ 放行广告 请选择 ：DIRECT --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+
+  # 国内直连 策略组的假节点
+
+  - name: "-- ⬆️⬆️ 国内网站以最快速度直接连接 --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+  - name: "- 为了正常联网 ，此组务必选择 : DIRECT -"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+
+
+  # 联系与反馈 策略组假节点（用 "-- " 开头方便与其他提示区分，只在 联系与反馈 组显示）
+  - name: "-- 🔔 为避免银行、政务类 app 风险弹窗 --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+  - name: "-- 使用这类 app 前 ，建议临时关闭代理 --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+  - name: "-- ⬆️⬆️  分流规则无法完美关闭风险提示 --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+  - name: "-- 🌍  当前版本：v 1.0 --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+  - name: "-- 📅  更新日期：2026-12-30 --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+  - name: "-- TG频道: @HaiWaiChongLang --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+  - name: "-- Email : Carvenouyang@gmail.com --"
+    type: ss
+    server: 127.0.0.1
+    port: 1
+    cipher: aes-128-gcm
+    password: info
+    benchmark-disabled: true
+    block-quic: false
+
+# ========================================================================================
+
+proxy-groups:
+  # 海外策略组：排除所有以 "-" 开头的假节点
+  - name: "海外代理"
+    type: select
+    include-all: true
+    exclude-filter: "^-+"
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+  - name: "国外 AI"
+    type: select
+    include-all: true
+    proxies:
+      - '- 🔔 推荐使用 : 美国/加拿大/新加坡/日本  -'
+      - 海外代理
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AI.png
+    exclude-filter: ^--|正常联网
+
+  - name: "海外流媒体"
+    type: select
+    include-all: true
+    exclude-filter: "^-+"
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+    proxies:
+      - 海外代理
+
+  - name: "海外社交"
+    type: select
+    include-all: true
+    exclude-filter: "^-+"
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/X.png
+    proxies:
+      - 海外代理
+
+  - name: "海外游戏"
+    type: select
+    include-all: true
+    exclude-filter: "^-+"
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
+    proxies:
+      - 海外代理
+
+  - name: "工具与开发"
+    type: select
+    include-all: true
+    exclude-filter: "^-+"
+    proxies:
+      - 海外代理
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/GitHub.png
+
+  - name: "广告拦截"
+    type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
+    proxies:
+      - REJECT
+      - '-- ⬆️ 拦截广告（80%） 请选择 : REJECT --'
+      - -- REJECT测速超时 ，代表广告无法联通 --
+      - DIRECT
+      - -- ⬆️ 放行广告 请选择 ：DIRECT --
+
+  - name: "国内直连"
+    type: select
+    proxies:
+      - DIRECT
+      - -- ⬆️⬆️ 国内网站以最快速度直接连接 --
+      - '- 为了正常联网 ，此组务必选择 : DIRECT -'
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/China.png
+
+  # 独立联系与反馈组（不加 include-all: true，不指向任何分流规则）
+  - name: "联系与反馈"
+    type: select
+    proxies:
+      - "-- 🔔 为避免银行、政务类 app 风险弹窗 --"
+      - "-- 使用这类 app 前 ，建议临时关闭代理 --"
+      - "-- ⬆️⬆️  分流规则无法完美关闭风险提示 --"
+      - "-- 🌍  当前版本：v 1.0 --"
+      - "-- 📅  更新日期：2026-12-30 --"
+      - "-- TG频道: @HaiWaiChongLang --"
+      - "-- Email : Carvenouyang@gmail.com --"
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Mail.png
+
+# ========================================================================================
+
+rule-providers:
+  # --- 基础规则集 (Loyalsoldier) ---
+  apple:
+    behavior: domain
+    interval: 86400
+    path: ./ruleset/apple.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/apple.txt
+  applications:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/applications.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/applications.txt
+  cncidr:
+    behavior: ipcidr
+    interval: 86400
+    path: ./ruleset/cncidr.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/cncidr.txt
+  direct:
+    behavior: domain
+    interval: 86400
+    path: ./ruleset/direct.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/direct.txt
+  google:
+    behavior: domain
+    interval: 86400
+    path: ./ruleset/google.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/google.txt
+  icloud:
+    behavior: domain
+    interval: 86400
+    path: ./ruleset/icloud.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/icloud.txt
+  lancidr:
+    behavior: ipcidr
+    interval: 86400
+    path: ./ruleset/lancidr.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/lancidr.txt
+  private:
+    behavior: domain
+    interval: 86400
+    path: ./ruleset/private.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/private.txt
+  proxy:
+    behavior: domain
+    interval: 86400
+    path: ./ruleset/proxy.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/proxy.txt
+  reject:
+    behavior: domain
+    interval: 86400
+    path: ./ruleset/reject.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt
+  telegramcidr:
+    behavior: ipcidr
+    interval: 86400
+    path: ./ruleset/telegramcidr.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/telegramcidr.txt
+
+  # --- 国外 AI 规则集 (blackmatrix7) ---
+  OpenAI:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/OpenAI.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml
+  Claude:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Claude.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Claude/Claude.yaml
+  Gemini:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Gemini.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Gemini/Gemini.yaml
+  Copilot:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Copilot.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Copilot/Copilot.yaml
+
+  # --- 海外流媒体规则集 (blackmatrix7) ---
+  YouTube:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/YouTube.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/YouTube/YouTube.yaml
+  Netflix:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Netflix.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Netflix/Netflix.yaml
+  Disney:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Disney.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Disney/Disney.yaml
+  Spotify:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Spotify.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml
+  TikTok:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/TikTok.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/TikTok/TikTok.yaml
+  Twitch:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Twitch.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitch/Twitch.yaml
+
+  # --- 海外社交规则集 (blackmatrix7) ---
+  X:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/X.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitter/Twitter.yaml
+  Telegram:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Telegram.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml
+  Instagram:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Instagram.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Instagram/Instagram.yaml
+  Facebook:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Facebook.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Facebook/Facebook.yaml
+  Discord:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Discord.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Discord/Discord.yaml
+
+  # --- 海外游戏规则集 (blackmatrix7) ---
+  SteamCN:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/SteamCN.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/SteamCN/SteamCN.yaml
+  Steam:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Steam.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Steam/Steam.yaml
+  Epic:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Epic.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Epic/Epic.yaml
+  PlayStation:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/PlayStation.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PlayStation/PlayStation.yaml
+  Nintendo:
+    behavior: classical
+    interval: 86400
+    path: ./ruleset/Nintendo.yaml
+    type: http
+    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Nintendo/Nintendo.yaml
+
+# ========================================================================================
+
+rules:
+  # 应用程序与本地直连
+  - RULE-SET,applications,国内直连
+
+  # 拦截 X 和 YouTube 视频流的 UDP/443 (QUIC)，提升稳定性
+  - AND,((DOMAIN-SUFFIX,twimg.com),(NETWORK,UDP),(DST-PORT,443)),REJECT
+  - AND,((DOMAIN-SUFFIX,googlevideo.com),(NETWORK,UDP),(DST-PORT,443)),REJECT
+
+  # 拦截 HTTPDNS（防止绕过本地 DNS 分流）
+  - DOMAIN-KEYWORD,httpdns,REJECT
+  - DOMAIN-SUFFIX,httpdns.pro,REJECT
+  - DOMAIN,httpdns.alicdn.com,REJECT
+  - DOMAIN,httpdns-api.aliyuncs.com,REJECT
+  - DOMAIN,httpdns-sc.aliyuncs.com,REJECT
+  - DOMAIN,httpsdns.baidu.com,REJECT
+  - DOMAIN,httpdns.baidu.com,REJECT
+  - DOMAIN,httpdns.baidubce.com,REJECT
+  - DOMAIN,httpdns.n.shifen.com,REJECT
+  - DOMAIN,dns.jd.com,REJECT
+  - DOMAIN,httpdns.bilivideo.com,REJECT
+  - DOMAIN,httpdns.meituan.com,REJECT
+  - DOMAIN,httpdns.volcengineapi.com,REJECT
+  - DOMAIN,dns.weibo.cn,REJECT
+  - DOMAIN,httpdns.push.oppomobile.com,REJECT
+  - IP-CIDR,119.29.29.98/32,REJECT,no-resolve
+  - IP-CIDR,119.29.29.99/32,REJECT,no-resolve
+  - IP-CIDR,203.107.1.0/24,REJECT,no-resolve
+
+  # 1. 优先分流：国外 AI
+  - DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com,国外 AI
+  - DOMAIN-SUFFIX,signaler-pa.googleapis.com,国外 AI
+  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,国外 AI
+  - DOMAIN-SUFFIX,alkalimakersuite-pa.googleapis.com,国外 AI
+  - DOMAIN-SUFFIX,assistant.google.com,国外 AI
+  - DOMAIN-SUFFIX,bard.google.com,国外 AI
+  - RULE-SET,OpenAI,国外 AI
+  - RULE-SET,Claude,国外 AI
+  - RULE-SET,Gemini,国外 AI
+  - RULE-SET,Copilot,国外 AI
+
+  # 补充 AI 工具
+  - DOMAIN-SUFFIX,perplexity.ai,国外 AI
+  - DOMAIN-SUFFIX,grok.com,国外 AI
+  - DOMAIN-SUFFIX,x.ai,国外 AI
+  - DOMAIN-SUFFIX,cursor.sh,国外 AI
+  - DOMAIN-SUFFIX,cursor.com,国外 AI
+
+  # Muse / Meta AI
+  - DOMAIN-SUFFIX,muse.ai,国外 AI
+  - DOMAIN-SUFFIX,metaaivm.com,国外 AI
+  - DOMAIN,hatch-api.meta.ai,国外 AI
+  - DOMAIN-SUFFIX,metaaiusercontent.com,国外 AI
+  - DOMAIN,auth.meta.com,国外 AI
+
+  # 2. 分流：海外流媒体
+  - RULE-SET,YouTube,海外流媒体
+  - RULE-SET,Netflix,海外流媒体
+  - RULE-SET,Disney,海外流媒体
+  - RULE-SET,Spotify,海外流媒体
+  - RULE-SET,TikTok,海外流媒体
+  - RULE-SET,Twitch,海外流媒体
+
+  # 3. 分流：海外社交
+  - RULE-SET,X,海外社交
+  - RULE-SET,Telegram,海外社交
+  - RULE-SET,Instagram,海外社交
+  - RULE-SET,Facebook,海外社交
+  - RULE-SET,Discord,海外社交
+
+  # 4. 分流：海外游戏（SteamCN 下载流量直连，防止偷跑流量）
+  - RULE-SET,SteamCN,国内直连
+  - DOMAIN-SUFFIX,steamcontent.com,国内直连
+  - RULE-SET,Steam,海外游戏
+  - RULE-SET,Epic,海外游戏
+  - RULE-SET,PlayStation,海外游戏
+  - RULE-SET,Nintendo,海外游戏
+
+  # 5. 工具与开发（GitHub 全家桶与常见包管理）
+  - DOMAIN-SUFFIX,github.com,工具与开发
+  - DOMAIN-SUFFIX,githubusercontent.com,工具与开发
+  - DOMAIN-SUFFIX,githubassets.com,工具与开发
+  - DOMAIN-SUFFIX,github.io,工具与开发
+  - DOMAIN-SUFFIX,ghcr.io,工具与开发
+  - DOMAIN-SUFFIX,npmjs.org,工具与开发
+  - DOMAIN-SUFFIX,pypi.org,工具与开发
+
+  # 6. 基础规则集分流 (Loyalsoldier)
+  - RULE-SET,private,国内直连
+  - RULE-SET,reject,广告拦截
+  - RULE-SET,icloud,国内直连
+  - RULE-SET,apple,国内直连
+  - RULE-SET,google,海外代理
+  - RULE-SET,proxy,海外代理
+  - RULE-SET,direct,国内直连
+  - RULE-SET,lancidr,国内直连
+  - RULE-SET,cncidr,国内直连
+  - RULE-SET,telegramcidr,海外社交
+
+  # 兜底
+  - GEOIP,LAN,国内直连,no-resolve
+  - GEOIP,CN,国内直连,no-resolve
+  - MATCH,海外代理
