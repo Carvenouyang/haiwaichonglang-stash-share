@@ -511,7 +511,10 @@ rule-providers:
 rules:
   # 应用程序与本地直连
   - RULE-SET,applications,国内直连
+
+  # 其它网站
   - DOMAIN,sub.carvenouyang.cc.cd,国内直连
+  - DOMAIN,cursor.com,国内直连
 
   # 拦截 X 和 YouTube 视频流的 UDP/443 (QUIC)，提升稳定性
   - AND,((DOMAIN-SUFFIX,twimg.com),(NETWORK,UDP),(DST-PORT,443)),REJECT
